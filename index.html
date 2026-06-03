@@ -1,0 +1,142 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Dancing+Script:wght@600;700&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{background:#fff0f5;font-family:'Nunito',sans-serif;overflow-x:hidden;}
+.wrap{min-height:100vh;background:#fff0f5;}
+.scene{display:none;min-height:100vh;align-items:center;justify-content:center;flex-direction:column;padding:2rem 1.5rem;text-align:center;position:relative;}
+.scene.on{display:flex;}
+.bubbles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden;}
+.bub{position:absolute;border-radius:50%;animation:rise linear infinite;opacity:0;}
+@keyframes rise{0%{transform:translateY(110vh) scale(0.4);opacity:0.7;}100%{transform:translateY(-10vh) scale(1);opacity:0;}}
+.card{position:relative;z-index:2;background:#fff;border-radius:32px;padding:2.2rem 2rem;max-width:360px;width:100%;border:2.5px solid #ffd6e7;box-shadow:0 8px 0 #ffd6e7;}
+.bear{font-size:5rem;animation:wobble 2s ease-in-out infinite;display:block;margin:0 auto 0.5rem;}
+@keyframes wobble{0%,100%{transform:rotate(-6deg);}50%{transform:rotate(6deg);}}
+.title{font-family:'Dancing Script',cursive;font-size:2.2rem;color:#e75480;font-weight:700;line-height:1.3;margin:0.5rem 0;}
+.sub{font-size:1rem;color:#c06080;line-height:1.9;margin:0.8rem 0;font-weight:400;}
+.sub b{color:#e75480;font-weight:700;}
+.divvy{display:flex;align-items:center;gap:8px;justify-content:center;margin:1rem 0;}
+.divvy span{font-size:1.1rem;}
+.divvy hr{flex:1;border:none;border-top:2px dashed #ffd6e7;}
+.btn{display:inline-block;margin-top:1.2rem;padding:0.75rem 2rem;background:#ff85a1;border:none;border-radius:50px;color:#fff;font-family:'Nunito',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #e05070;transition:transform 0.1s,box-shadow 0.1s;letter-spacing:0.5px;}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 #e05070;}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #e05070;}
+.stickers{display:flex;justify-content:center;gap:12px;margin:0.8rem 0;font-size:1.6rem;}
+.note-box{background:#fff8fb;border-radius:20px;padding:1.1rem 1.2rem;border:2px dashed #ffb3cc;margin:1rem 0;font-size:0.95rem;color:#c06080;line-height:1.8;}
+.movie-box{background:#fff0f5;border-radius:20px;padding:1.2rem;border:2px dashed #ffb3cc;margin:1rem 0;}
+.movie-label{font-size:0.75rem;font-weight:700;color:#ffb3cc;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;}
+.movie-name{font-family:'Dancing Script',cursive;font-size:1.8rem;color:#e75480;font-weight:700;}
+.movie-tag{display:inline-block;background:#ffe0eb;color:#c05070;font-size:0.78rem;font-weight:700;padding:3px 12px;border-radius:20px;margin-top:6px;}
+.dots{display:flex;justify-content:center;gap:8px;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:10;}
+.dot{width:10px;height:10px;border-radius:50%;background:#ffd6e7;cursor:pointer;transition:background 0.3s,transform 0.3s;}
+.dot.on{background:#ff85a1;transform:scale(1.3);}
+.hearts-float{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;}
+.fh{position:absolute;font-size:1.4rem;animation:floatUp linear infinite;opacity:0;}
+@keyframes floatUp{0%{transform:translateY(100vh) rotate(-10deg);opacity:0.8;}100%{transform:translateY(-10vh) rotate(10deg);opacity:0;}}
+.final-love{font-family:'Dancing Script',cursive;font-size:2.6rem;color:#e75480;font-weight:700;line-height:1.4;margin:0.5rem 0;}
+.sign{font-family:'Dancing Script',cursive;font-size:1.5rem;color:#ffb3cc;margin-top:1rem;}
+.sign b{color:#e75480;}
+</style>
+
+<div class="wrap">
+<div class="bubbles" id="bubs"></div>
+<div class="hearts-float" id="hearts"></div>
+
+<div class="scene on" id="s0">
+  <div class="card">
+    <span class="bear">😴</span>
+    <div class="title">I didn't know,<br>my love 🌸</div>
+    <div class="divvy"><hr><span>💗</span><hr></div>
+    <p class="sub">I was fast asleep<br>while you were crying.<br><br>I had no idea, Gayatri.<br>And when I found out —<br><b>my heart just sank.</b></p>
+    <div class="stickers">🥺 💧 🌷</div>
+    <button class="btn" onclick="go(1)">keep reading 🐾</button>
+  </div>
+</div>
+
+<div class="scene" id="s1">
+  <div class="card">
+    <span class="bear" style="font-size:4.5rem">🥺</span>
+    <div class="title">You cried alone…</div>
+    <div class="divvy"><hr><span>🌷</span><hr></div>
+    <p class="sub">You were hurting right next to me<br>and I wasn't even awake for you.<br><br>That thought <b>kills me.</b><br><br>You should never have to cry alone.<br>Never. Not ever. 🌸</p>
+    <div class="stickers">😔 💌 🐣</div>
+    <button class="btn" onclick="go(2)">there's more 💕</button>
+  </div>
+</div>
+
+<div class="scene" id="s2">
+  <div class="card">
+    <span class="bear" style="animation-duration:1.6s">🌸</span>
+    <div class="title">My promise to you</div>
+    <div class="divvy"><hr><span>✨</span><hr></div>
+    <div class="note-box">
+      Next time you feel sad —<br>
+      <b>wake me up.</b> 🐻<br>
+      Pull my hand. Shake me.<br>
+      I want to be there for you<br>
+      even at 3am. Always. 💗
+    </div>
+    <p class="sub">You deserve someone who shows up.<br>And I will. For you. 🌷</p>
+    <button class="btn" onclick="go(3)">ooh what's next ›</button>
+  </div>
+</div>
+
+<div class="scene" id="s3">
+  <div class="card">
+    <span class="bear" style="animation-delay:0.5s">🎬</span>
+    <div class="title">Let me make it up?</div>
+    <div class="divvy"><hr><span>🍿</span><hr></div>
+    <p class="sub">Just us. Tonight. No sleeping. 😂<br>I promise I'll stay awake! 👀</p>
+    <div class="movie-box">
+      <div class="movie-label">now showing</div>
+      <div class="movie-name">Obsession</div>
+      <div class="movie-tag">🩸 Horror · Thriller</div>
+      <p class="sub" style="margin-top:10px;font-size:0.9rem;">Hold me tight when it gets scary?<br>I'll be right there. Wide awake. 🤝</p>
+    </div>
+    <button class="btn" onclick="go(4)">say yes! 🥺</button>
+  </div>
+</div>
+
+<div class="scene" id="s4">
+  <div class="card" style="border-color:#ffb3cc;box-shadow:0 8px 0 #ffb3cc;">
+    <span class="bear" style="font-size:4rem;animation-duration:1s">❤️</span>
+    <div class="final-love">I love you,<br>Gayatri.</div>
+    <div class="divvy"><hr><span>🌹</span><hr></div>
+    <p class="sub">I'm sorry I was asleep.<br>I'm sorry you cried alone.<br><br>But I'm <b>here now.</b><br>Wide awake. All yours. 🌸</p>
+    <div class="sign">— forever yours, <b>Prash</b> 💕</div>
+    <button class="btn" style="margin-top:1.5rem;" onclick="go(0)">read again 🌷</button>
+  </div>
+</div>
+
+<div class="dots" id="dots"></div>
+</div>
+
+<script>
+const N=5;let cur=0;
+const dotsEl=document.getElementById('dots');
+for(let i=0;i<N;i++){const d=document.createElement('div');d.className='dot'+(i===0?' on':'');d.onclick=()=>go(i);dotsEl.appendChild(d);}
+function go(n){
+  document.getElementById('s'+cur).classList.remove('on');
+  dotsEl.children[cur].classList.remove('on');
+  cur=n;
+  document.getElementById('s'+cur).classList.add('on');
+  dotsEl.children[cur].classList.add('on');
+  window.scrollTo(0,0);
+}
+const bubsEl=document.getElementById('bubs');
+const cols=['#ffd6e7','#ffb3cc','#ffe0eb','#ffc2d4','#fff0f5'];
+for(let i=0;i<20;i++){
+  const b=document.createElement('div');b.className='bub';
+  const sz=20+Math.random()*40;
+  b.style.cssText=`width:${sz}px;height:${sz}px;left:${Math.random()*100}%;bottom:-60px;background:${cols[i%cols.length]};animation-duration:${6+Math.random()*8}s;animation-delay:${Math.random()*8}s;`;
+  bubsEl.appendChild(b);
+}
+const heartsEl=document.getElementById('hearts');
+const he=['💗','💖','💕','🌸','✨','🌷'];
+for(let i=0;i<14;i++){
+  const h=document.createElement('div');h.className='fh';
+  h.textContent=he[i%he.length];
+  h.style.cssText=`left:${Math.random()*100}%;animation-duration:${8+Math.random()*6}s;animation-delay:${Math.random()*10}s;font-size:${1+Math.random()*1}rem;`;
+  heartsEl.appendChild(h);
+}
+</script>
